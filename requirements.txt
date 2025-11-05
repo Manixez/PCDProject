@@ -1,0 +1,7 @@
+opencv-python-headless
+numpy
+pytesseract
+PyQt5
+pytest
+python-Levenshtein
+fuzzywuzzy
