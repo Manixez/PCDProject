@@ -27,6 +27,47 @@ def segment_by_threshold(img_gray, method='adaptive'):
     return th
 
 
+def rgb_to_hsv(img_bgr):
+    """Convert BGR image to HSV (returns HSV image)."""
+    hsv = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2HSV)
+    return hsv
+
+
+def segment_by_color_dict(hsv_img, color_dict):
+    """Segment hsv_img using a color dictionary.
+    color_dict: dict of name -> list of (lower_hsv, upper_hsv) tuples (values in H:0-180, S:0-255, V:0-255)
+    Returns a dict name -> mask (binary uint8)
+    """
+    masks = {}
+    for name, ranges in color_dict.items():
+        accum = np.zeros(hsv_img.shape[:2], dtype=np.uint8)
+        for (lo, hi) in ranges:
+            lo = np.array(lo, dtype=np.uint8)
+            hi = np.array(hi, dtype=np.uint8)
+            m = cv2.inRange(hsv_img, lo, hi)
+            accum = cv2.bitwise_or(accum, m)
+        masks[name] = accum
+    return masks
+
+
+def classify_contour_by_shape(cnt, min_area=300):
+    """Simple heuristic classifier based on contour area and aspect ratio.
+    Returns a label like 'tall', 'wide', or 'square' or None if too small.
+    """
+    area = cv2.contourArea(cnt)
+    if area < min_area:
+        return None
+    x, y, w, h = cv2.boundingRect(cnt)
+    ar = w / float(h)
+    # heuristics
+    if ar < 0.5:
+        return 'tall'
+    elif ar > 2.0:
+        return 'wide'
+    else:
+        return 'square'
+
+
 def morph_clean(mask, kernel_size=(7, 7)):
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, kernel_size)
     closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel, iterations=2)
