@@ -2,6 +2,27 @@
 
 Setiap file processing sekarang dapat dijalankan secara standalone untuk debugging dan tuning parameter!
 
+**NOTE**: Jika tidak ada display (headless server), window tidak akan muncul tapi semua output tetap tersimpan ke file!
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# Activate virtualenv dulu
+cd "/home/manix/Documents/Semester 7/PCD/Tubes/Kode"
+source "../../PCD/bin/activate"
+
+# Test color dict
+python color_dict.py "../../Img1.jpeg"
+
+# Test HSV transform
+python hsv_transform.py "../../Img1.jpeg"
+
+# Test contour classifier (min_area=200, merge=true)
+python contour_classifier.py "../../Img1.jpeg" 200 true
+```
+
 ---
 
 ## 📁 File yang Bisa Ditest Standalone
@@ -35,14 +56,26 @@ python color_dict.py /path/to/your/image.jpg
 
 **Contoh Output:**
 ```
+======================================================================
 Testing: Group_Pink
-  Range 1: H[  0- 10] S[ 20-149] V[150-255] -> 12,345 pixels
-  Range 2: H[170-180] S[ 20-149] V[150-255] -> 8,901 pixels
-  TOTAL: 21,246 pixels
-  Kontur terdeteksi: 3
-    #1: Area=5,234, W=120, H=450, AR=3.75
-    #2: Area=8,901, W=130, H=420, AR=3.23
+======================================================================
+  Range 1: H[  0- 10] S[ 20-149] V[150-255] -> 15,168 pixels
+  Range 2: H[170-180] S[ 20-149] V[150-255] -> 113 pixels
+  Range 3: H[140-169] S[ 20-180] V[150-255] -> 22 pixels
+  TOTAL: 15,303 pixels
+  Kontur terdeteksi: 116
+    #44: Area=3,181, W=141, H=154, AR=1.09
+    #47: Area=1,578, W=63, H=74, AR=1.17
+    #55: Area=1,584, W=113, H=39, AR=0.35
+    #99: Area=5,548, W=128, H=74, AR=0.58
+    #112: Area=1,724, W=99, H=29, AR=0.29
+  Saved: output_color_dict/Group_Pink.jpg
 ```
+
+**Analisis:**
+- Ultra Milk terdeteksi di Group_Pink! ✅
+- Total 15,303 pixels (vs Group_Red hanya 1,122 pixels)
+- Kontur terbesar: Area=5,548 dengan AR=0.58
 
 ---
 
@@ -119,17 +152,28 @@ python contour_classifier.py /path/to/your/image.jpg 100 false
 
 **Contoh Output:**
 ```
-  Group_Pink: 3 contours
-    #1: Ultra Milk Strawberry (Conf:85%)
-         Area=4523, W=125, H=438, AR=3.50
-    #2: Produk Pink (Conf:0%)
-         Area=1234, W=98, H=321, AR=3.28
+  Group_Pink: 10 contours
+    #2: Group_Pink (Wide) (Conf:0%)
+         Area=461, W=50, H=19, AR=0.38
+    #3: Produk Pink (Conf:84%)
+         Area=3385, W=138, H=149, AR=1.08
+    #4: Produk Pink (Conf:75%)
+         Area=1793, W=66, H=74, AR=1.12
+    #9: Produk Pink (Conf:82%)
+         Area=6547, W=129, H=85, AR=0.66
+    Valid objects: 7
 
 RINGKASAN PRODUK TERDETEKSI:
-  Coca Cola: 2 buah
-  Sprite: 1 buah
-  Ultra Milk Strawberry: 3 buah
+  Group_Pink (Square): 2 buah
+  Group_Pink (Wide): 4 buah
+  Produk Pink: 1 buah
 ```
+
+**Analisis:**
+- Ada 3 produk pink terdeteksi dengan confidence 75-84%
+- Butuh fine-tune PRODUCT_RULES agar semua masuk "Ultra Milk Strawberry"
+- Area range: 461 - 6,547 pixels
+- Aspect Ratio range: 0.38 - 1.12
 
 ---
 

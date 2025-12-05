@@ -233,6 +233,8 @@ if __name__ == '__main__':
     if len(sys.argv) > 1:
         image_path = sys.argv[1]
     else:
-        image_path = "../Img1.jpeg"
+        # Default image dari Dataset (relative to this script)
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        image_path = os.path.join(script_dir, "Dataset", "Untitled.jpeg")
     
     test_hsv_transform(image_path)

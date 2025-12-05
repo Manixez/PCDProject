@@ -301,7 +301,10 @@ class MainWindow(QtWidgets.QMainWindow):
                     'Group_Pink': (203, 192, 255),
                     'Group_Green': (0, 255, 0),
                     'Group_Blue': (255, 0, 0),
-                    'Group_Purple': (255, 0, 255)
+                    'Group_Purple': (255, 0, 255),
+                    'Group_Yellow': (0, 255, 255),
+                    'Group_Brown': (19, 69, 139),
+                    'Group_White': (255, 255, 255),
                 }
                 for color_name, mask in self.color_masks.items():
                     if color_name in colors_map:
@@ -338,20 +341,28 @@ class MainWindow(QtWidgets.QMainWindow):
                 
         elif stage == 'Kontur & Klasifikasi':
             if self.all_classifications:
-                # Jika ada filter aktif, buat background hitam
+                # Jika ada filter aktif, buat background hitam dan hanya tampilkan produk yang dipilih
                 if self.active_filter:
                     vis = np.zeros_like(self.disp_img)  # Background hitam
                     
-                    # Copy hanya area produk yang di-filter
+                    # Copy hanya area produk yang di-filter ke background hitam
                     for cls in self.all_classifications:
                         if cls['product_name'] == self.active_filter:
                             x, y, w, h = cls['bbox']
-                            # Copy region dari gambar asli
-                            vis[y:y+h, x:x+w] = self.disp_img[y:y+h, x:x+w]
+                            # Pastikan koordinat tidak keluar batas
+                            x = max(0, x)
+                            y = max(0, y)
+                            x2 = min(self.disp_img.shape[1], x + w)
+                            y2 = min(self.disp_img.shape[0], y + h)
+                            
+                            # Copy region dari gambar asli ke background hitam
+                            if y2 > y and x2 > x:
+                                vis[y:y2, x:x2] = self.disp_img[y:y2, x:x2]
                 else:
+                    # Tidak ada filter, tampilkan gambar asli
                     vis = self.disp_img.copy()
                 
-                # Gambar bounding box dengan nama produk
+                # Gambar bounding box HANYA untuk produk yang sesuai filter (atau semua jika tidak ada filter)
                 for cls in self.all_classifications:
                     # Skip jika ada filter dan produk tidak match
                     if self.active_filter and cls['product_name'] != self.active_filter:
@@ -373,8 +384,14 @@ class MainWindow(QtWidgets.QMainWindow):
                         color = (255, 0, 0)  # Biru
                     elif 'Purple' in color_group:
                         color = (255, 0, 255)  # Ungu
-                    else:
+                    elif 'Yellow' in color_group:
                         color = (0, 255, 255)  # Kuning
+                    elif 'Brown' in color_group:
+                        color = (19, 69, 139)  # Coklat
+                    elif 'White' in color_group:
+                        color = (255, 255, 255)  # Putih
+                    else:
+                        color = (128, 128, 128)  # Abu-abu
                     
                     # Gambar bounding box
                     cv2.rectangle(vis, (x, y), (x+w, y+h), color, 2)

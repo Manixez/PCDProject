@@ -8,77 +8,126 @@ import numpy as np
 
 
 # DATABASE PRODUK: Rules untuk klasifikasi berdasarkan warna + ukuran
+# Disesuaikan dengan dataset kulkas YANG SEBENARNYA
 PRODUCT_RULES = {
-    'Coca Cola': {
+    # ===== RED GROUP (Teh Botol merah terang, Teh Kotak varian merah) =====
+    'Teh Botol': {
         'color_group': 'Group_Red',
-        'min_area': 2000,
-        'max_area': 8000,
-        'aspect_ratio_min': 0.25,
-        'aspect_ratio_max': 0.6,
-    },
-    'Fanta': {
-        'color_group': 'Group_Red',  # Oranye bisa masuk red group
-        'min_area': 1800,
-        'max_area': 7500,
-        'aspect_ratio_min': 0.25,
-        'aspect_ratio_max': 0.6,
+        'min_area': 300,
+        'max_area': 8000,  # Reduced from 100000 to avoid detecting large stacks as single product
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 3.0,
     },
     'Teh Kotak': {
-        'color_group': 'Group_Red',  # Kemasan coklat/merah
-        'min_area': 1000,
-        'max_area': 4000,
-        'aspect_ratio_min': 0.6,   # Lebih kotak
-        'aspect_ratio_max': 1.5,
-    },
-    'Sprite': {
-        'color_group': 'Group_Green',
-        'min_area': 2000,
-        'max_area': 8000,
-        'aspect_ratio_min': 0.25,
-        'aspect_ratio_max': 0.6,
-    },
-    'Teh Botol Sosro': {
-        'color_group': 'Group_Green',
-        'min_area': 2500,
-        'max_area': 9000,
+        'color_group': 'Group_Red',
+        'min_area': 300,
+        'max_area': 10000,
         'aspect_ratio_min': 0.2,
-        'aspect_ratio_max': 0.5,
+        'aspect_ratio_max': 3.0,
     },
-    'Aqua Botol': {
-        'color_group': 'Group_Blue',
-        'min_area': 2000,
-        'max_area': 8000,
-        'aspect_ratio_min': 0.25,
-        'aspect_ratio_max': 0.6,
-    },
-    'Aqua Gelas': {
-        'color_group': 'Group_Blue',
-        'min_area': 500,
-        'max_area': 2500,
-        'aspect_ratio_min': 0.6,
-        'aspect_ratio_max': 1.3,
-    },
-    'Ultra Milk Strawberry': {
+    
+    # ===== PINK GROUP (Greenfields Strawberry, Zee merah gelap, Teh Kotak pink) =====
+    'Greenfields Strawberry': {
         'color_group': 'Group_Pink',
-        'min_area': 1500,
+        'min_area': 300,
+        'max_area': 20000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 6.0,
+    },
+    'Zee': {
+        'color_group': 'Group_Pink',
+        'min_area': 150,
         'max_area': 6000,
-        'aspect_ratio_min': 0.3,   # Kotak susu cukup tinggi
-        'aspect_ratio_max': 0.8,
+        'aspect_ratio_min': 0.15,
+        'aspect_ratio_max': 3.0,
     },
-    'Produk Pink': {
+    'Teh Kotak': {
         'color_group': 'Group_Pink',
-        'min_area': 800,
+        'min_area': 300,
         'max_area': 10000,
         'aspect_ratio_min': 0.2,
-        'aspect_ratio_max': 2.0,
+        'aspect_ratio_max': 3.0,
     },
-    'Produk Purple': {
+    
+    # ===== BLUE GROUP (Greenfields Original Biru) =====
+    'Greenfields Original': {
+        'color_group': 'Group_Blue',
+        'min_area': 300,
+        'max_area': 15000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 8.0,
+    },
+    
+    # ===== PURPLE GROUP (Teh Kotak Blackcurrant, Teh Kotak Leci) =====
+    'Teh Kotak': {
         'color_group': 'Group_Purple',
-        'min_area': 1000,
+        'min_area': 300,
         'max_area': 10000,
         'aspect_ratio_min': 0.2,
-        'aspect_ratio_max': 2.0,
-    }
+        'aspect_ratio_max': 3.0,
+    },
+    
+    # ===== YELLOW GROUP (Teh Kotak) =====
+    'Teh Kotak': {
+        'color_group': 'Group_Yellow',
+        'min_area': 300,
+        'max_area': 10000,
+        'aspect_ratio_min': 0.2,
+        'aspect_ratio_max': 3.0,
+    },
+    
+    # ===== BROWN GROUP (Greenfields Coklat, Kapal Api, Good Day, ABC Kopi, Teh Kotak Coklat) =====
+    'Greenfields Coklat': {
+        'color_group': 'Group_Brown',
+        'min_area': 300,
+        'max_area': 15000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 4.0,
+    },
+    'Teh Kotak': {
+        'color_group': 'Group_Brown',
+        'min_area': 300,
+        'max_area': 10000,
+        'aspect_ratio_min': 0.2,
+        'aspect_ratio_max': 3.0,
+    },
+    'Kapal Api Signature': {
+        'color_group': 'Group_Brown',
+        'min_area': 200,
+        'max_area': 60000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 4.0,
+    },
+    'Kapal Api White Coffee': {
+        'color_group': 'Group_Brown',
+        'min_area': 200,
+        'max_area': 60000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 4.0,
+    },
+    'Good Day': {
+        'color_group': 'Group_Brown',
+        'min_area': 200,
+        'max_area': 5000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 4.0,
+    },
+    'ABC Kopi': {
+        'color_group': 'Group_Brown',
+        'min_area': 200,
+        'max_area': 5000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 4.0,
+    },
+    
+    # ===== WHITE/GRAY GROUP (Tropicana Slim/Zee Putih) =====
+    'Tropicana Slim': {
+        'color_group': 'Group_White',
+        'min_area': 200,
+        'max_area': 10000,
+        'aspect_ratio_min': 0.3,
+        'aspect_ratio_max': 5.0,
+    },
 }
 
 
@@ -354,8 +403,12 @@ def visualize_contours_with_labels(img, classifications, thickness=2):
             color = (255, 0, 0)  # Biru
         elif 'Purple' in color_group:
             color = (255, 0, 255)  # Ungu
+        elif 'Yellow' in color_group:
+            color = (0, 255, 255)  # Kuning
+        elif 'Brown' in color_group:
+            color = (19, 69, 139)  # Coklat (BGR)
         else:
-            color = (0, 255, 255)  # Kuning (Unknown)
+            color = (128, 128, 128)  # Abu-abu (Unknown)
         
         # Gambar bounding box
         cv2.rectangle(result, (x, y), (x+w, y+h), color, thickness)
@@ -390,6 +443,9 @@ if __name__ == '__main__':
         'Group_Green': (0, 255, 0),
         'Group_Blue': (255, 0, 0),
         'Group_Purple': (255, 0, 255),
+        'Group_Yellow': (0, 255, 255),
+        'Group_Brown': (19, 69, 139),
+        'Group_White': (255, 255, 255),
     }
     
     def test_contour_classifier(image_path, min_area=100, merge_enabled=True):
@@ -643,7 +699,9 @@ if __name__ == '__main__':
     if len(sys.argv) > 1:
         image_path = sys.argv[1]
     else:
-        image_path = "../Img1.jpeg"
+        # Default image dari Dataset (relative to this script)
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        image_path = os.path.join(script_dir, "Dataset", "Untitled3.jpeg")
     
     # Parse arguments
     min_area = 100

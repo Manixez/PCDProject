@@ -4,11 +4,11 @@
 
 COLOR_DICT = {
     'Group_Red': [
-        # Merah murni dengan saturasi TINGGI dan Value lebih rendah (gelap)
-        # H: 0-10 (lower reds), Saturation: 150-255 (sangat jenuh), Value: 50-220
-        ((0, 150, 50), (10, 255, 220)),
-        # H: 170-180 (upper reds), Saturation: 150-255
-        ((170, 150, 50), (180, 255, 220)),
+        # Merah murni dengan saturasi TINGGI (includes Zee merah gelap)
+        # H: 0-10 (lower reds), Saturation: 150-255 (sangat jenuh), Value: 40-255
+        ((0, 150, 40), (10, 255, 255)),
+        # H: 170-180 (upper reds), Saturation: 150-255, Value: 40-255 (termasuk Zee H=178, S=194, V=138)
+        ((170, 150, 40), (180, 255, 255)),
     ],
     'Group_Pink': [
         # Pink = Merah dengan saturasi RENDAH dan brightness TINGGI (cerah/terang)
@@ -18,6 +18,8 @@ COLOR_DICT = {
         ((170, 20, 150), (180, 149, 255)),
         # Pink juga bisa di range magenta (H: 140-169)
         ((140, 20, 150), (169, 180, 255)),
+        # Dark red/maroon untuk Zee (H=178, S=194, V=138) - saturasi tinggi tapi gelap
+        ((170, 150, 100), (180, 255, 180)),
     ],
     'Group_Green': [
         ((35, 60, 40), (85, 255, 255)),
@@ -28,6 +30,18 @@ COLOR_DICT = {
     'Group_Purple': [
         # Purple/Violet murni (bukan pink)
         ((125, 60, 40), (140, 255, 255)),
+    ],
+    'Group_Yellow': [
+        # Kuning (Milo kuning, Ultra Milk vanilla)
+        ((20, 60, 100), (35, 255, 255)),
+    ],
+    'Group_Brown': [
+        # Coklat (Nescafe coklat, Ultra Milk coklat)
+        ((10, 60, 40), (25, 200, 200)),
+    ],
+    'Group_White': [
+        # Putih/Cream (Tropicana Slim, Zee putih): low saturation, high value
+        ((0, 0, 180), (180, 30, 255)),
     ],
 }
 
@@ -168,7 +182,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         image_path = sys.argv[1]
     else:
-        # Default image
-        image_path = "../Img1.jpeg"
+        # Default image dari Dataset (relative to this script)
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        image_path = os.path.join(script_dir, "Dataset", "Untitled3.jpeg")
     
     test_color_dict(image_path)
